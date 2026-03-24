@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corax Services Inc | Professional General Contracting in Fort Myers</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0d0f12', // Deep charcoal/black
+                        card: '#16191e', // Lighter charcoal for cards
+                        corax: '#a5ff00', // Performance Lime Green
+                        'corax-hover': '#8ce600',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Overrides */
+        body { background-color: #0d0f12; color: #f3f4f6; overflow-x: hidden; }
+        
+        /* Reveal Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Buttons & Glow Effects */
+        .btn-green { 
+            background: #a5ff00; 
+            color: #000; 
+            border: 2px solid #a5ff00; 
+            box-shadow: 0 0 10px rgba(165, 255, 0, 0.2);
+        }
+        .btn-green:hover { 
+            background: transparent; 
+            color: #a5ff00; 
+            box-shadow: 0 0 20px rgba(165, 255, 0, 0.4); 
+        }
+        .btn-outline { 
+            background: transparent; 
+            color: #fff; 
+            border: 2px solid #fff; 
+        }
+        .btn-outline:hover { 
+            border-color: #a5ff00; 
+            color: #a5ff00; 
+        }
+
+        /* Service Cards */
+        .service-card { transition: all 0.3s ease; border-top: 3px solid transparent; }
+        .service-card:hover { 
+            border-top-color: #a5ff00; 
+            transform: translateY(-8px); 
+            background: #1c2026; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6); 
+        }
+
+        /* Form Styling */
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; cursor: pointer; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #a5ff00; box-shadow: 0 0 8px rgba(165, 255, 0, 0.2); }
+        
+        /* Accents */
+        .text-accent { color: #a5ff00; }
+    </style>
+</head>
+<body class="antialiased selection:bg-corax selection:text-black">
+
+    <!-- Navigation -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 py-4 px-6 md:px-10 bg-dark/95 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between align-center items-center">
+            <a href="#" class="font-heading font-black text-2xl tracking-tighter text-white uppercase flex items-center gap-2">
+                <i class="fa-solid fa-hard-hat text-accent"></i> Corax<span class="font-light text-gray-400">Services</span>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex gap-8 items-center">
+                <a href="#services" class="text-sm font-semibold uppercase tracking-widest text-gray-300 hover:text-accent transition-colors">Services</a>
+                <a href="#why-us" class="text-sm font-semibold uppercase tracking-widest text-gray-300 hover:text-accent transition-colors">Why Us</a>
+                <a href="#expertise" class="text-sm font-semibold uppercase tracking-widest text-gray-300 hover:text-accent transition-colors">Expertise</a>
+                <a href="#contact" class="text-sm font-semibold uppercase tracking-widest text-gray-300 hover:text-accent transition-colors">Contact</a>
+                <a href="#contact" class="btn-green px-6 py-2.5 font-heading font-bold uppercase tracking-widest text-sm transition-all rounded-sm">Get an Estimate</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden text-2xl text-white focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-card border-b border-gray-800 flex flex-col items-center py-6 gap-6 shadow-2xl">
+            <a href="#services" class="mobile-link uppercase font-bold tracking-widest text-gray-300">Services</a>
+            <a href="#why-us" class="mobile-link uppercase font-bold tracking-widest text-gray-300">Why Us</a>
+            <a href="#expertise" class="mobile-link uppercase font-bold tracking-widest text-gray-300">Expertise</a>
+            <a href="#contact" class="mobile-link uppercase font-bold tracking-widest text-gray-300">Contact</a>
+            <a href="#contact" class="mobile-link text-accent uppercase font-bold tracking-widest">Get an Estimate</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center text-center px-4 pt-20">
+        <!-- Background Image with Dark & Lime Glow Overlay -->
+        <div class="absolute inset-0 z-[-1]">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80" alt="Modern Architecture Construction" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-dark/85"></div>
+            <!-- Subtle Lime Green Glow -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(165,255,0,0.12)_0%,rgba(13,15,18,0.9)_100%)]"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="inline-block px-4 py-1 border border-corax/30 bg-corax/10 text-accent font-bold text-xs uppercase tracking-[0.2em] mb-6 rounded-sm">
+                Licensed General Contractor • Fort Myers, FL
+            </div>
+            <h1 class="font-heading font-black text-5xl md:text-6xl lg:text-7xl mb-6 uppercase tracking-tight leading-none text-white">
+                Precision Construction.<br/> <span class="text-accent">Unmatched Quality.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Professional general contracting services in Fort Myers. From high-end residential remodels to comprehensive commercial build-outs, we deliver excellence from the ground up.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="btn-green px-8 py-4 font-heading font-bold uppercase tracking-widest text-sm transition-all text-center rounded-sm">Request Free Estimate</a>
+                <a href="tel:2394812500" class="btn-outline px-8 py-4 font-heading font-bold uppercase tracking-widest text-sm transition-all text-center rounded-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i> (239) 481-2500
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 md:px-10 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <h2 class="font-heading font-black text-3xl md:text-5xl uppercase tracking-tighter mb-4 text-white">Our <span class="text-accent">Services</span></h2>
+            <div class="w-20 h-1 bg-corax mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="service-card bg-card p-8 rounded-sm text-left reveal">
+                <div class="w-14 h-14 bg-dark border border-gray-800 rounded flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-house-chimney text-2xl text-accent"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl mb-3 text-white">Residential Remodeling</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Transform your living space. We specialize in luxury kitchen remodels, bathroom renovations, and full home transformations.</p>
+            </div>
+            
+            <div class="service-card bg-card p-8 rounded-sm text-left reveal" style="transition-delay: 100ms;">
+                <div class="w-14 h-14 bg-dark border border-gray-800 rounded flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-building text-2xl text-accent"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl mb-3 text-white">Commercial Build-Outs</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Elevate your business environment. We handle retail spaces, office renovations, and restaurant build-outs tailored to your operational needs.</p>
+            </div>
+            
+            <div class="service-card bg-card p-8 rounded-sm text-left reveal" style="transition-delay: 200ms;">
+                <div class="w-14 h-14 bg-dark border border-gray-800 rounded flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-trowel-bricks text-2xl text-accent"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl mb-3 text-white">New Construction & Additions</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Expanding your footprint. From ground-up new builds to seamless structural additions that blend perfectly with your existing property.</p>
+            </div>
+            
+            <div class="service-card bg-card p-8 rounded-sm text-left reveal">
+                <div class="w-14 h-14 bg-dark border border-gray-800 rounded flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-hammer text-2xl text-accent"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl mb-3 text-white">Roofing & Exteriors</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Protecting your investment. Comprehensive exterior services including roof repairs/replacement, siding, and outdoor living spaces.</p>
+            </div>
+            
+            <div class="service-card bg-card p-8 rounded-sm text-left reveal" style="transition-delay: 100ms;">
+                <div class="w-14 h-14 bg-dark border border-gray-800 rounded flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-clipboard-list text-2xl text-accent"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl mb-3 text-white">Project Management</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Leave the logistics to us. We handle permitting, scheduling, material sourcing, and subcontractor oversight to ensure a smooth build.</p>
+            </div>
+            
+            <div class="service-card bg-card p-8 rounded-sm text-left reveal" style="transition-delay: 200ms;">
+                <div class="w-14 h-14 bg-dark border border-gray-800 rounded flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-helmet-safety text-2xl text-accent"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl mb-3 text-white">Restoration Services</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Recovering from the unexpected. Expert mitigation and reconstruction services for water, fire, and storm-damaged properties in SWFL.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="py-24 bg-card relative overflow-hidden border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col lg:flex-row items-center gap-16">
+            <div class="lg:w-1/2 reveal">
+                <h2 class="font-heading font-black text-3xl md:text-5xl uppercase tracking-tighter mb-4 text-white">Why Choose <br/><span class="text-accent">Corax Services</span></h2>
+                <div class="w-20 h-1 bg-corax mb-8"></div>
+                <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                    We don't just build structures; we build trust. Our team is dedicated to providing an elite level of construction and remodeling services, ensuring your project is completed precisely to spec.
+                </p>
+                <ul class="space-y-5">
+                    <li class="flex items-start gap-4 text-gray-200">
+                        <i class="fa-solid fa-check text-accent text-xl mt-1"></i> 
+                        <div>
+                            <strong class="block font-heading uppercase tracking-wide text-white">Licensed & Fully Insured</strong>
+                            <span class="text-sm text-gray-400">Rest easy knowing your project is handled by certified professionals.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4 text-gray-200">
+                        <i class="fa-solid fa-check text-accent text-xl mt-1"></i> 
+                        <div>
+                            <strong class="block font-heading uppercase tracking-wide text-white">End-to-End Project Management</strong>
+                            <span class="text-sm text-gray-400">From initial blueprints and permits to the final coat of paint.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4 text-gray-200">
+                        <i class="fa-solid fa-check text-accent text-xl mt-1"></i> 
+                        <div>
+                            <strong class="block font-heading uppercase tracking-wide text-white">Premium Materials & Craftsmanship</strong>
+                            <span class="text-sm text-gray-400">We partner with top vendors to ensure durability and aesthetic excellence.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4 text-gray-200">
+                        <i class="fa-solid fa-check text-accent text-xl mt-1"></i> 
+                        <div>
+                            <strong class="block font-heading uppercase tracking-wide text-white">Serving Fort Myers With Pride</strong>
+                            <span class="text-sm text-gray-400">Local SWFL experts committed to enhancing our community's properties.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="lg:w-1/2 reveal relative">
+                <div class="absolute inset-0 bg-corax blur-[100px] opacity-10 rounded-full"></div>
+                <img src="https://images.unsplash.com/photo-1541888086225-ee50fbe4ef06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Construction Blueprints and Tools" class="relative z-10 w-full rounded-sm shadow-2xl border border-gray-800 grayscale hover:grayscale-0 transition-all duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise / Project Types (Replaces flat pricing) -->
+    <section id="expertise" class="py-24 bg-dark border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading font-black text-3xl md:text-5xl uppercase tracking-tighter mb-4 text-white">Our Core <span class="text-accent">Expertise</span></h2>
+                <div class="w-20 h-1 bg-corax mx-auto"></div>
+                <p class="text-gray-400 mt-6 max-w-2xl mx-auto text-sm">Every project is unique. We provide detailed, transparent quotes tailored to the specific scope, materials, and timeline of your build.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <!-- Residential -->
+                <div class="bg-card p-8 rounded-sm border border-gray-800 reveal">
+                    <h3 class="font-heading font-bold text-2xl mb-2 text-white uppercase tracking-wide">Residential Remodeling</h3>
+                    <div class="w-12 h-1 bg-gray-700 mb-6 mt-4"></div>
+                    <p class="text-gray-400 text-sm mb-8 leading-relaxed">Turn your current house into your dream home. We handle all phases of residential interior and exterior upgrades.</p>
+                    <ul class="text-left text-gray-300 space-y-4 mb-8 text-sm">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Kitchen & Bath Upgrades</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Hardwood & Tile Flooring</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Exterior Makeovers & Patios</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Whole-Home Renovations</li>
+                    </ul>
+                    <a href="#contact" class="btn-outline block w-full py-3 font-heading font-bold uppercase tracking-widest text-sm text-center rounded-sm">Consult With Us</a>
+                </div>
+
+                <!-- Custom Builds (Highlighted) -->
+                <div class="bg-[#1a1f26] p-10 rounded-sm border-2 border-corax transform md:scale-105 shadow-[0_0_40px_rgba(165,255,0,0.1)] relative z-10 reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 bg-corax text-black font-bold uppercase text-[10px] px-4 py-1.5 tracking-widest rounded-bl-sm">Specialty</div>
+                    <h3 class="font-heading font-bold text-2xl mb-2 text-white uppercase tracking-wide">Custom Builds & Additions</h3>
+                    <div class="w-12 h-1 bg-corax mb-6 mt-4"></div>
+                    <p class="text-gray-300 text-sm mb-8 leading-relaxed">Need more space? We manage ground-up construction and structural additions to expand your property's footprint.</p>
+                    <ul class="text-left text-gray-300 space-y-4 mb-8 text-sm">
+                        <li class="flex items-start gap-3 font-semibold text-white"><i class="fa-solid fa-arrow-right text-accent mt-1"></i> Foundation to Roofing</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Structural Extensions</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Garage & In-Law Suites</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Comprehensive Permitting</li>
+                    </ul>
+                    <a href="#contact" class="btn-green block w-full py-4 font-heading font-bold uppercase tracking-widest text-sm text-center rounded-sm">Start Your Project</a>
+                </div>
+
+                <!-- Commercial -->
+                <div class="bg-card p-8 rounded-sm border border-gray-800 reveal" style="transition-delay: 200ms;">
+                    <h3 class="font-heading font-bold text-2xl mb-2 text-white uppercase tracking-wide">Commercial Build-Outs</h3>
+                    <div class="w-12 h-1 bg-gray-700 mb-6 mt-4"></div>
+                    <p class="text-gray-400 text-sm mb-8 leading-relaxed">Build a space that drives your business forward. We understand the tight timelines and specific codes of commercial work.</p>
+                    <ul class="text-left text-gray-400 space-y-4 mb-8 text-sm">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Retail & Restaurant Spaces</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Corporate Office Upgrades</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> ADA Compliance Retrofits</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> Tenant Improvements</li>
+                    </ul>
+                    <a href="#contact" class="btn-outline block w-full py-3 font-heading font-bold uppercase tracking-widest text-sm text-center rounded-sm">Request Bid</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Layout -->
+    <section id="contact" class="bg-dark relative py-24 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-6 md:px-10 text-center reveal">
+            <h2 class="font-heading font-black text-4xl md:text-5xl uppercase tracking-tighter mb-4 text-white">Get in <span class="text-accent">Touch</span></h2>
+            <div class="w-20 h-1 bg-corax mx-auto mb-12"></div>
+            
+            <p class="text-gray-400 text-lg mb-12 leading-relaxed max-w-2xl mx-auto">
+                Ready to start your project or need an estimate? Give us a call or visit our office. Our team is ready to help you build your vision.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Phone -->
+                <div class="bg-card p-10 rounded-sm border border-gray-800 hover:border-accent transition-colors">
+                    <div class="w-16 h-16 bg-dark border border-gray-700 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-phone text-accent text-2xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold uppercase tracking-widest text-sm text-gray-500 mb-2">Call Us Today</h4>
+                    <a href="tel:2394812500" class="text-3xl font-black text-white hover:text-accent transition-colors">(239) 481-2500</a>
+                </div>
+
+                <!-- Location -->
+                <div class="bg-card p-10 rounded-sm border border-gray-800 hover:border-accent transition-colors">
+                    <div class="w-16 h-16 bg-dark border border-gray-700 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-location-dot text-accent text-2xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold uppercase tracking-widest text-sm text-gray-500 mb-2">Office Location</h4>
+                    <p class="text-white text-lg font-medium leading-relaxed">8695 College Pkwy #1261<br>Fort Myers, FL 33919</p>
+                </div>
+            </div>
+
+            <!-- Business Hours -->
+            <div class="inline-block p-6 border border-corax/30 bg-corax/5 rounded-sm">
+                <p class="text-gray-300 font-medium text-lg">
+                    <i class="fa-solid fa-clock text-accent mr-2"></i> <strong class="text-white">Hours:</strong> Mon - Fri, 9:00 AM - 5:00 PM (Closed Sat-Sun)
+                </p>
+            </div>
+        </div>
+        
+        <!-- Embedded Google Map -->
+        <div class="h-[400px] w-full bg-gray-900 border-t border-gray-800 mt-24">
+            <iframe 
+                src="https://maps.google.com/maps?q=8695%20College%20Pkwy%20%231261,%20Fort%20Myers,%20FL%2033919&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#08090b] pt-16 pb-8 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-8 border-b border-gray-900 pb-8">
+                <a href="#" class="font-heading font-black text-2xl tracking-tighter text-white uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-hard-hat text-accent"></i> Corax<span class="font-light text-gray-500">Services</span>
+                </a>
+                
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-sm border border-gray-800 bg-card flex items-center justify-center text-gray-400 hover:border-accent hover:text-accent transition-all"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-sm border border-gray-800 bg-card flex items-center justify-center text-gray-400 hover:border-accent hover:text-accent transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-sm border border-gray-800 bg-card flex items-center justify-center text-gray-400 hover:border-accent hover:text-accent transition-all"><i class="fa-brands fa-houzz"></i></a>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold uppercase tracking-widest text-gray-600">
+                <div class="flex gap-6">
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#expertise" class="hover:text-white transition-colors">Expertise</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+                <div>
+                    &copy; <script>document.write(new Date().getFullYear())</script> Corax Services Inc. | Licensed & Insured General Contractor
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Floating CTAs -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-50 lg:hidden">
+        <a href="tel:2394812500" class="w-14 h-14 bg-white text-black rounded-full flex items-center justify-center text-2xl shadow-[0_4px_15px_rgba(0,0,0,0.5)] border-2 border-transparent hover:border-white hover:bg-transparent hover:text-white transition-all">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="#contact" class="w-14 h-14 bg-corax text-black rounded-full flex items-center justify-center text-2xl shadow-[0_0_15px_rgba(165,255,0,0.5)] border-2 border-transparent hover:border-corax hover:bg-transparent hover:text-corax transition-all">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark', 'shadow-lg');
+                navbar.classList.remove('bg-dark/95', 'border-white/5');
+            } else {
+                navbar.classList.remove('bg-dark', 'shadow-lg');
+                navbar.classList.add('bg-dark/95', 'border-white/5');
+            }
+        });
+
+        // Scroll Reveal Animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { root: null, threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
